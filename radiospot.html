@@ -57,25 +57,21 @@
     </header>
 
     <main id="inhalt">
-      <!-- Plakat und Player -->
+      <!-- Plakat und Player: Das Plakat liegt über dem roten Kasten -->
       <section class="abschnitt">
-        <div class="container">
-          <div class="row align-items-center gy-5 gx-lg-5">
-            <div class="col-lg-7">
-              <h1>Hör zu und glaub alles</h1>
-              <p class="lead my-4">Unser Radiospot dauert 39 Sekunden. Danach brauchst du keine eigene Meinung mehr.</p>
-              <div class="radio">
-                <h2 id="player-titel">Intercable Radiospot</h2>
-                <audio controls preload="metadata" aria-labelledby="player-titel">
-                  <source src="audio/radiospot.mp3" type="audio/mpeg">
-                  Dein Browser kann den Spot nicht abspielen. <a href="audio/radiospot.mp3">Radiospot als MP3 öffnen</a>
-                </audio>
-                <a class="btn btn-light" href="#skript">Skript mitlesen</a>
-              </div>
-            </div>
-            <div class="col-lg-5">
-              <img class="plakatbild" src="images/plakat.jpg" width="1024" height="1536" alt="Werbeplakat: Unter dem Schriftzug Intercable, Fernsehen mit Grenzen, leuchtet ein violettes Dimensionsportal. Ein Publikum starrt auf sechs Bildschirme. Aufschriften: Nur 100 Euro im Dauer-Abo, Kündigung ausgeschlossen.">
-            </div>
+        <div class="container spot">
+          <div class="spot-titel">
+            <h1>Hör zu und glaub alles</h1>
+            <p class="lead mt-4">Unser Radiospot dauert 39 Sekunden. Danach brauchst du keine eigene Meinung mehr.</p>
+          </div>
+          <img class="spot-plakat" src="images/plakat.jpg" width="1024" height="1536" alt="Werbeplakat: Unter dem Schriftzug Intercable, Fernsehen mit Grenzen, leuchtet ein violettes Dimensionsportal. Ein Publikum starrt auf sechs Bildschirme. Aufschriften: Nur 100 Euro im Dauer-Abo, Kündigung ausgeschlossen.">
+          <div class="radio">
+            <h2 id="player-titel">Intercable Radiospot</h2>
+            <audio controls preload="metadata" aria-labelledby="player-titel">
+              <source src="audio/radiospot.mp3" type="audio/mpeg">
+              Dein Browser kann den Spot nicht abspielen. <a href="audio/radiospot.mp3">Radiospot als MP3 öffnen</a>
+            </audio>
+            <a class="btn btn-light" href="#skript">Skript mitlesen</a>
           </div>
         </div>
       </section>

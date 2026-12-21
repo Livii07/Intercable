@@ -346,12 +346,40 @@ main p:not(.container), footer p { max-width: 38em; }
   margin: 1.25rem 0;
 }
 
-.plakatbild {
+/* Plakat ragt in den roten Kasten hinein, bleibt aber ganz sichtbar */
+.spot-plakat {
+  position: relative;
+  z-index: 1;
   display: block;
   width: 100%;
-  max-width: 26rem;
+  max-width: 19rem;
   height: auto;
-  margin: 0 auto;
+  margin: 2rem auto -5rem;
+}
+
+.spot .radio { padding-top: 6.5rem; }
+
+@media (min-width: 992px) {
+  .spot {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 25rem;
+    grid-template-rows: auto auto 3rem;
+    column-gap: 3rem;
+  }
+
+  .spot-titel { grid-area: 1 / 1; align-self: end; padding-bottom: 1.5rem; }
+
+  .spot-plakat {
+    grid-area: 1 / 2 / 4 / 3;
+    max-width: none;
+    margin: 0 0 0 -2.5rem;
+  }
+
+  .spot .radio {
+    grid-area: 2 / 1 / 3 / 3;
+    align-self: end;
+    padding: 2.5rem 29.5rem 2.5rem 2.5rem;
+  }
 }
 
 .skript p { margin-bottom: 1.75rem; font-size: 1.35rem; }
@@ -451,17 +479,7 @@ main p:not(.container), footer p { max-width: 38em; }
   white-space: nowrap;
 }
 
-/* 14. Testbild für Seiten, die noch nicht fertig sind */
-.testbild { display: flex; height: 9rem; margin-bottom: 2.5rem; }
-.testbild span { flex: 1; }
-.testbild span:nth-child(1) { background-color: var(--beige); }
-.testbild span:nth-child(2) { background-color: var(--gold); }
-.testbild span:nth-child(3) { background-color: var(--grau); }
-.testbild span:nth-child(4) { background-color: var(--rot); }
-.testbild span:nth-child(5) { background-color: var(--rot-dunkel); }
-.testbild span:nth-child(6) { background-color: #000000; }
-
-/* 15. Fußbereich */
+/* 14. Fußbereich */
 footer {
   padding: 3rem 0;
   border-top: 1px solid var(--grau);
@@ -478,7 +496,7 @@ footer ul {
 footer li a { display: inline-block; padding: 0.4rem 0; transition: transform 0.18s ease; }
 footer li a:hover, footer li a:focus { transform: scale(1.1); }
 
-/* 16. Wer Bewegungen im System ausschaltet, sieht auch hier keine */
+/* 15. Wer Bewegungen im System ausschaltet, sieht auch hier keine */
 @media (prefers-reduced-motion: reduce) {
   .btn, .btn:hover, .btn:focus-visible, .btn:active,
   .navbar .nav-link, .navbar .nav-link:hover, .navbar .nav-link:focus,
