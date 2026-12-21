@@ -357,7 +357,20 @@ main p:not(.container), footer p { max-width: 38em; }
 .skript p { margin-bottom: 1.75rem; font-size: 1.35rem; }
 .skript .geraeusch { font-size: 1.125rem; font-style: italic; color: var(--rot); }
 
-/* 9. Höher, schneller, weiter: jedes Wort zeigt, was es bedeutet */
+/* 9. Quellen und Impressum */
+.papier h1 { color: var(--rot); }
+.papier a:not(.btn) { color: var(--rot); }
+.papier a:not(.btn):hover { color: var(--schwarz); }
+
+.quellen { margin: 1.5rem 0 5rem; padding: 0; list-style: none; }
+.quellen:last-child { margin-bottom: 0; }
+.quellen li { padding: 1.25rem 0; border-top: 1px solid var(--grau); }
+.quellen h3 { font-size: 1.35rem; font-weight: 500; text-transform: none; }
+.quellen p { margin: 0; overflow-wrap: anywhere; }
+
+.papier .impressum-titel { margin-top: 2.5rem; font-size: 1.6rem; }
+
+/* 10. Höher, schneller, weiter: jedes Wort zeigt, was es bedeutet */
 .motto { margin-top: 0; }
 
 .motto h3 {
@@ -373,7 +386,7 @@ main p:not(.container), footer p { max-width: 38em; }
   .schneller, .weiter { margin-top: 8rem; }
 }
 
-/* 10. Fernseherwand */
+/* 11. Fernseherwand */
 .wand {
   display: flex;
   align-items: flex-end;
@@ -394,7 +407,7 @@ main p:not(.container), footer p { max-width: 38em; }
 
 .wand .streifen { width: 100%; background-color: var(--rot); }
 
-/* 11. Abo */
+/* 12. Abo */
 .preis {
   font-family: var(--titelschrift);
   font-size: clamp(5rem, 15vw, 11.5rem);
@@ -405,7 +418,7 @@ main p:not(.container), footer p { max-width: 38em; }
   white-space: nowrap;
 }
 
-/* 12. Testbild für Seiten, die noch nicht fertig sind */
+/* 13. Testbild für Seiten, die noch nicht fertig sind */
 .testbild { display: flex; height: 9rem; margin-bottom: 2.5rem; }
 .testbild span { flex: 1; }
 .testbild span:nth-child(1) { background-color: var(--beige); }
@@ -415,7 +428,7 @@ main p:not(.container), footer p { max-width: 38em; }
 .testbild span:nth-child(5) { background-color: var(--rot-dunkel); }
 .testbild span:nth-child(6) { background-color: #000000; }
 
-/* 13. Fußbereich */
+/* 14. Fußbereich */
 footer {
   padding: 3rem 0;
   border-top: 1px solid var(--grau);
@@ -432,7 +445,7 @@ footer ul {
 footer li a { display: inline-block; padding: 0.4rem 0; transition: transform 0.18s ease; }
 footer li a:hover, footer li a:focus { transform: scale(1.1); }
 
-/* 14. Wer Bewegungen im System ausschaltet, sieht auch hier keine */
+/* 15. Wer Bewegungen im System ausschaltet, sieht auch hier keine */
 @media (prefers-reduced-motion: reduce) {
   .btn, .btn:hover, .btn:focus-visible, .btn:active,
   .navbar .nav-link, .navbar .nav-link:hover, .navbar .nav-link:focus,
