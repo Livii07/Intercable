@@ -53,3 +53,18 @@ if (sendung) {
     if (ereignis.key === "ArrowRight") karussell.next();
   });
 }
+
+// AGB: Beide Knöpfe stimmen zu, etwas anderes ist nicht vorgesehen
+const zustimmung = document.getElementById("zustimmung");
+
+if (zustimmung) {
+  let klicks = 0;
+  document.querySelectorAll(".zustimmen").forEach((knopf) => {
+    knopf.addEventListener("click", () => {
+      klicks = klicks + 1;
+      zustimmung.textContent = klicks === 1
+        ? "Danke. Das war nicht nötig, du hattest schon zugestimmt."
+        : "Danke. Du hast jetzt " + klicks + " Mal zugestimmt. Doppelt hält ewig.";
+    });
+  });
+}

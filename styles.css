@@ -370,7 +370,40 @@ main p:not(.container), footer p { max-width: 38em; }
 
 .papier .impressum-titel { margin-top: 2.5rem; font-size: 1.6rem; }
 
-/* 10. Höher, schneller, weiter: jedes Wort zeigt, was es bedeutet */
+/* 10. AGB und Über Intercable */
+.ernst { background-color: var(--rot); }
+
+.team h3 { font-size: 1.75rem; color: var(--gold); }
+
+.paragrafen { margin: 0; padding: 0; list-style: none; }
+.paragrafen > li { padding: 1.75rem 0; border-bottom: 1px solid var(--grau); }
+.paragrafen > li:first-child { padding-top: 0; }
+.paragrafen h2 { font-size: 1.6rem; }
+
+/* Absätze zählen wie in echten AGB: (1), (2), (3) */
+.paragrafen ol { margin: 0; padding: 0; list-style: none; counter-reset: absatz; }
+
+.paragrafen ol li {
+  position: relative;
+  max-width: 38em;
+  margin-bottom: 0.75rem;
+  padding-left: 2.25rem;
+  counter-increment: absatz;
+}
+
+.paragrafen ol li::before {
+  content: "(" counter(absatz) ")";
+  position: absolute;
+  left: 0;
+}
+
+.kleingedrucktes { margin: 1rem 0 0 2.25rem; font-size: 0.875rem; }
+.kleingedrucktes summary { padding: 0.35rem 0; cursor: pointer; }
+.kleingedrucktes ul { margin: 0.5rem 0 0; padding-left: 1.1rem; }
+.kleingedrucktes li { transform-origin: left center; transition: transform 0.18s ease; }
+.kleingedrucktes li:hover { transform: scale(1.12); }
+
+/* 11. Höher, schneller, weiter: jedes Wort zeigt, was es bedeutet */
 .motto { margin-top: 0; }
 
 .motto h3 {
@@ -386,7 +419,7 @@ main p:not(.container), footer p { max-width: 38em; }
   .schneller, .weiter { margin-top: 8rem; }
 }
 
-/* 11. Fernseherwand */
+/* 12. Fernseherwand */
 .wand {
   display: flex;
   align-items: flex-end;
@@ -407,7 +440,7 @@ main p:not(.container), footer p { max-width: 38em; }
 
 .wand .streifen { width: 100%; background-color: var(--rot); }
 
-/* 12. Abo */
+/* 13. Abo */
 .preis {
   font-family: var(--titelschrift);
   font-size: clamp(5rem, 15vw, 11.5rem);
@@ -418,7 +451,7 @@ main p:not(.container), footer p { max-width: 38em; }
   white-space: nowrap;
 }
 
-/* 13. Testbild für Seiten, die noch nicht fertig sind */
+/* 14. Testbild für Seiten, die noch nicht fertig sind */
 .testbild { display: flex; height: 9rem; margin-bottom: 2.5rem; }
 .testbild span { flex: 1; }
 .testbild span:nth-child(1) { background-color: var(--beige); }
@@ -428,7 +461,7 @@ main p:not(.container), footer p { max-width: 38em; }
 .testbild span:nth-child(5) { background-color: var(--rot-dunkel); }
 .testbild span:nth-child(6) { background-color: #000000; }
 
-/* 14. Fußbereich */
+/* 15. Fußbereich */
 footer {
   padding: 3rem 0;
   border-top: 1px solid var(--grau);
@@ -445,12 +478,13 @@ footer ul {
 footer li a { display: inline-block; padding: 0.4rem 0; transition: transform 0.18s ease; }
 footer li a:hover, footer li a:focus { transform: scale(1.1); }
 
-/* 15. Wer Bewegungen im System ausschaltet, sieht auch hier keine */
+/* 16. Wer Bewegungen im System ausschaltet, sieht auch hier keine */
 @media (prefers-reduced-motion: reduce) {
   .btn, .btn:hover, .btn:focus-visible, .btn:active,
   .navbar .nav-link, .navbar .nav-link:hover, .navbar .nav-link:focus,
   .navbar-brand img, .navbar-brand:hover img, .navbar-brand:focus img,
   .sender, .sender:hover, .sender:focus-visible,
+  .kleingedrucktes li, .kleingedrucktes li:hover,
   footer li a, footer li a:hover, footer li a:focus {
     transition: none;
     transform: none;
