@@ -96,17 +96,13 @@ main p:not(.container), footer p { max-width: 38em; }
   background-color: var(--schwarz);
 }
 
-.navbar-brand {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  font-family: var(--titelschrift);
-  font-size: 1.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
+.navbar-brand img {
+  width: clamp(11rem, 18vw, 15rem);
+  height: auto;
+  transition: transform 0.18s ease;
 }
 
-.navbar-brand img { height: 3rem; width: auto; }
+.navbar-brand:hover img, .navbar-brand:focus img { transform: scale(1.05); }
 
 .navbar .nav-link {
   --bs-nav-link-padding-y: 0.6rem;
@@ -440,6 +436,7 @@ footer li a:hover, footer li a:focus { transform: scale(1.1); }
 @media (prefers-reduced-motion: reduce) {
   .btn, .btn:hover, .btn:focus-visible, .btn:active,
   .navbar .nav-link, .navbar .nav-link:hover, .navbar .nav-link:focus,
+  .navbar-brand img, .navbar-brand:hover img, .navbar-brand:focus img,
   .sender, .sender:hover, .sender:focus-visible,
   footer li a, footer li a:hover, footer li a:focus {
     transition: none;
