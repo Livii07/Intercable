@@ -1,5 +1,20 @@
 /* Intercable: gemeinsame Gestaltung aller Seiten */
 
+/* 0. Schriften, liegen im Ordner fonts */
+@font-face {
+  font-family: "Oswald";
+  src: url("fonts/oswald.ttf") format("truetype");
+  font-weight: 200 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("fonts/source-sans-3.ttf") format("truetype");
+  font-weight: 200 900;
+  font-display: swap;
+}
+
 /* 1. Farben, Schriften und Rahmen für Bootstrap
    (:root statt html, weil Bootstrap seine eigenen Werte auch in :root setzt) */
 :root {
@@ -202,7 +217,6 @@ main p:not(.container), footer p { max-width: 38em; }
 }
 
 /* Bildrauschen beim Umschalten, wird in script.js kurz eingeschaltet */
-.fernseher .carousel { position: relative; }
 
 .rauschen {
   position: absolute;
@@ -234,7 +248,95 @@ main p:not(.container), footer p { max-width: 38em; }
   margin: 0.5rem 0.5rem 0;
 }
 
-/* 7. Höher, schneller, weiter: jedes Wort zeigt, was es bedeutet */
+/* 7. Dimensionen: Senderwand und Pop-up */
+.sender {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--beige);
+  text-align: left;
+  transition: transform 0.2s ease;
+}
+
+.sender:hover, .sender:focus-visible { transform: scale(1.05); }
+
+.sender img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  margin-bottom: 0.75rem;
+  border-radius: 1rem;
+}
+
+.sender-nummer, .sender-titel {
+  display: block;
+  font-family: var(--titelschrift);
+  line-height: 1.25;
+}
+
+.sender-nummer { font-size: 1.75rem; font-weight: 700; color: var(--gold); }
+.sender-titel { font-size: 1.25rem; font-weight: 500; }
+
+.modal { --bs-backdrop-opacity: 0.85; }
+
+.modal-header {
+  --bs-modal-header-border-width: 0;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.25rem 0.5rem 1rem;
+}
+
+.modal-title { font-size: 1.35rem; }
+
+.modal figcaption { padding: 4.75rem 0.75rem 0.75rem; }
+.modal figcaption h3 { font-size: clamp(1.6rem, 4vw, 2.2rem); }
+.modal figcaption h3 span { display: block; color: var(--gold); }
+
+.modal figcaption h4 {
+  margin: 1.25rem 0 0.5rem;
+  font-family: var(--titelschrift);
+  font-size: 1.2rem;
+}
+
+.modal figcaption ul { margin: 0; padding-left: 1.2rem; }
+
+/* Pfeile: auf dem Handy direkt unter dem Bild, auf großen Bildschirmen links und rechts daneben */
+.pfeile {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  pointer-events: none;
+}
+
+.pfeile .btn {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3rem;
+  margin-bottom: -3.75rem;
+  padding: 0;
+  pointer-events: auto;
+}
+
+.pfeile .btn span:first-child { width: 1.6rem; height: 1.6rem; }
+
+@media (min-width: 992px) {
+  .pfeile { left: -5.5rem; width: calc(100% + 11rem); align-items: center; }
+  .pfeile .btn { height: 5rem; margin-bottom: 0; }
+  .modal figcaption { padding-top: 1.25rem; }
+}
+
+/* 8. Höher, schneller, weiter: jedes Wort zeigt, was es bedeutet */
 .motto { margin-top: 0; }
 
 .motto h3 {
@@ -250,7 +352,7 @@ main p:not(.container), footer p { max-width: 38em; }
   .schneller, .weiter { margin-top: 8rem; }
 }
 
-/* 8. Fernseherwand */
+/* 9. Fernseherwand */
 .wand {
   display: flex;
   align-items: flex-end;
@@ -271,7 +373,7 @@ main p:not(.container), footer p { max-width: 38em; }
 
 .wand .streifen { width: 100%; background-color: var(--rot); }
 
-/* 9. Abo */
+/* 10. Abo */
 .preis {
   font-family: var(--titelschrift);
   font-size: clamp(5rem, 15vw, 11.5rem);
@@ -282,7 +384,7 @@ main p:not(.container), footer p { max-width: 38em; }
   white-space: nowrap;
 }
 
-/* 10. Testbild für Seiten, die noch nicht fertig sind */
+/* 11. Testbild für Seiten, die noch nicht fertig sind */
 .testbild { display: flex; height: 9rem; margin-bottom: 2.5rem; }
 .testbild span { flex: 1; }
 .testbild span:nth-child(1) { background-color: var(--beige); }
@@ -292,7 +394,7 @@ main p:not(.container), footer p { max-width: 38em; }
 .testbild span:nth-child(5) { background-color: var(--rot-dunkel); }
 .testbild span:nth-child(6) { background-color: #000000; }
 
-/* 11. Fußbereich */
+/* 12. Fußbereich */
 footer {
   padding: 3rem 0;
   border-top: 1px solid var(--grau);
@@ -309,10 +411,11 @@ footer ul {
 footer li a { display: inline-block; padding: 0.4rem 0; transition: transform 0.18s ease; }
 footer li a:hover, footer li a:focus { transform: scale(1.1); }
 
-/* 12. Wer Bewegungen im System ausschaltet, sieht auch hier keine */
+/* 13. Wer Bewegungen im System ausschaltet, sieht auch hier keine */
 @media (prefers-reduced-motion: reduce) {
   .btn, .btn:hover, .btn:focus-visible, .btn:active,
   .navbar .nav-link, .navbar .nav-link:hover, .navbar .nav-link:focus,
+  .sender, .sender:hover, .sender:focus-visible,
   footer li a, footer li a:hover, footer li a:focus {
     transition: none;
     transform: none;

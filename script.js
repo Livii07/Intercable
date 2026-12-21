@@ -1,8 +1,16 @@
-// Fernseher auf der Startseite. Das Umschalten selbst übernimmt das Bootstrap-Karussell.
+// Bildrauschen: läuft kurz, wenn ein Karussell umschaltet
+function zeigeRauschen(karussell) {
+  const rauschen = karussell.querySelector(".rauschen");
+  karussell.addEventListener("slide.bs.carousel", () => {
+    rauschen.classList.add("an");
+    setTimeout(() => rauschen.classList.remove("an"), 280);
+  });
+}
+
+// Startseite: Fernseher mit Aus-Knopf
 const fernseher = document.getElementById("fernseher");
 
 if (fernseher) {
-  const rauschen = fernseher.querySelector(".rauschen");
   const meldung = document.getElementById("meldung");
   const antworten = [
     "Ausschalten ist nicht vorgesehen.",
@@ -11,16 +19,37 @@ if (fernseher) {
   ];
   let versuch = 0;
 
-  // Beim Umschalten kurz Bildrauschen zeigen
+  zeigeRauschen(fernseher);
   fernseher.addEventListener("slide.bs.carousel", () => {
     meldung.textContent = "";
-    rauschen.classList.add("an");
-    setTimeout(() => rauschen.classList.remove("an"), 280);
   });
 
   // Der Aus-Knopf schaltet nichts aus, er widerspricht nur
   document.getElementById("aus").addEventListener("click", () => {
     meldung.textContent = antworten[versuch % antworten.length];
     versuch = versuch + 1;
+  });
+}
+
+// Dimensionen: Pop-up mit Pfeilen
+const sendung = document.getElementById("sendung");
+
+if (sendung) {
+  const programm = document.getElementById("programm");
+  const bilder = programm.querySelectorAll(".carousel-item");
+
+  zeigeRauschen(programm);
+
+  // Beim Öffnen die Dimension zeigen, die angeklickt wurde
+  sendung.addEventListener("show.bs.modal", (ereignis) => {
+    const platz = Number(ereignis.relatedTarget.dataset.platz);
+    bilder.forEach((bild, nummer) => bild.classList.toggle("active", nummer === platz));
+  });
+
+  // Auch die Pfeiltasten der Tastatur schalten um
+  sendung.addEventListener("keydown", (ereignis) => {
+    const karussell = bootstrap.Carousel.getOrCreateInstance(programm);
+    if (ereignis.key === "ArrowLeft") karussell.prev();
+    if (ereignis.key === "ArrowRight") karussell.next();
   });
 }
