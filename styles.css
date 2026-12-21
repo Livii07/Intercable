@@ -336,7 +336,32 @@ main p:not(.container), footer p { max-width: 38em; }
   .modal figcaption { padding-top: 1.25rem; }
 }
 
-/* 8. Höher, schneller, weiter: jedes Wort zeigt, was es bedeutet */
+/* 8. Radiospot: Player und Skript */
+.radio {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background-color: var(--rot);
+}
+
+.radio h2 { font-size: 1.75rem; }
+
+.radio audio {
+  display: block;
+  width: 100%;
+  margin: 1.25rem 0;
+}
+
+.plakatbild {
+  display: block;
+  width: 100%;
+  max-width: 26rem;
+  height: auto;
+  margin: 0 auto;
+}
+
+.skript p { margin-bottom: 1.75rem; font-size: 1.35rem; }
+.skript .geraeusch { font-size: 1.125rem; font-style: italic; color: var(--rot); }
+
+/* 9. Höher, schneller, weiter: jedes Wort zeigt, was es bedeutet */
 .motto { margin-top: 0; }
 
 .motto h3 {
@@ -352,7 +377,7 @@ main p:not(.container), footer p { max-width: 38em; }
   .schneller, .weiter { margin-top: 8rem; }
 }
 
-/* 9. Fernseherwand */
+/* 10. Fernseherwand */
 .wand {
   display: flex;
   align-items: flex-end;
@@ -373,7 +398,7 @@ main p:not(.container), footer p { max-width: 38em; }
 
 .wand .streifen { width: 100%; background-color: var(--rot); }
 
-/* 10. Abo */
+/* 11. Abo */
 .preis {
   font-family: var(--titelschrift);
   font-size: clamp(5rem, 15vw, 11.5rem);
@@ -384,7 +409,7 @@ main p:not(.container), footer p { max-width: 38em; }
   white-space: nowrap;
 }
 
-/* 11. Testbild für Seiten, die noch nicht fertig sind */
+/* 12. Testbild für Seiten, die noch nicht fertig sind */
 .testbild { display: flex; height: 9rem; margin-bottom: 2.5rem; }
 .testbild span { flex: 1; }
 .testbild span:nth-child(1) { background-color: var(--beige); }
@@ -394,7 +419,7 @@ main p:not(.container), footer p { max-width: 38em; }
 .testbild span:nth-child(5) { background-color: var(--rot-dunkel); }
 .testbild span:nth-child(6) { background-color: #000000; }
 
-/* 12. Fußbereich */
+/* 13. Fußbereich */
 footer {
   padding: 3rem 0;
   border-top: 1px solid var(--grau);
@@ -411,7 +436,7 @@ footer ul {
 footer li a { display: inline-block; padding: 0.4rem 0; transition: transform 0.18s ease; }
 footer li a:hover, footer li a:focus { transform: scale(1.1); }
 
-/* 13. Wer Bewegungen im System ausschaltet, sieht auch hier keine */
+/* 14. Wer Bewegungen im System ausschaltet, sieht auch hier keine */
 @media (prefers-reduced-motion: reduce) {
   .btn, .btn:hover, .btn:focus-visible, .btn:active,
   .navbar .nav-link, .navbar .nav-link:hover, .navbar .nav-link:focus,

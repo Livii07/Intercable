@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Radiospot | Intercable</title>
-    <meta name="description" content="Radiospot der satirischen Kampagne Intercable.">
+    <meta name="description" content="Der Radiospot von Intercable zum Anhören und das Skript zum Mitlesen.">
     <link rel="icon" href="images/logo-rot.svg" type="image/svg+xml">
 
     <!-- Bootstrap -->
@@ -58,14 +58,49 @@
     </header>
 
     <main id="inhalt">
+      <!-- Plakat und Player -->
       <section class="abschnitt">
         <div class="container">
-          <div class="testbild" aria-hidden="true">
-            <span></span><span></span><span></span><span></span><span></span><span></span>
+          <div class="row align-items-center gy-5 gx-lg-5">
+            <div class="col-lg-7">
+              <h1>Hör zu und glaub alles</h1>
+              <p class="lead my-4">Unser Radiospot dauert 39 Sekunden. Danach brauchst du keine eigene Meinung mehr.</p>
+              <div class="radio">
+                <h2 id="player-titel">Intercable Radiospot</h2>
+                <audio controls preload="metadata" aria-labelledby="player-titel">
+                  <source src="audio/radiospot.mp3" type="audio/mpeg">
+                  Dein Browser kann den Spot nicht abspielen. <a href="audio/radiospot.mp3">Radiospot als MP3 öffnen</a>
+                </audio>
+                <a class="btn btn-light" href="#skript">Skript mitlesen</a>
+              </div>
+            </div>
+            <div class="col-lg-5">
+              <img class="plakatbild" src="images/plakat.jpg" width="1024" height="1536" alt="Werbeplakat: Unter dem Schriftzug Intercable, Fernsehen mit Grenzen, leuchtet ein violettes Dimensionsportal. Ein Publikum starrt auf sechs Bildschirme. Aufschriften: Nur 100 Euro im Dauer-Abo, Kündigung ausgeschlossen.">
+            </div>
           </div>
-          <h1>Radiospot</h1>
-          <p class="lead">Sendepause. Hier kannst du bald den Radiospot anhören und das Skript mitlesen.</p>
-          <a class="btn btn-light mt-3" href="index.html">Zurück zur Startseite</a>
+        </div>
+      </section>
+
+      <!-- Skript zum Mitlesen -->
+      <section class="abschnitt papier" id="skript">
+        <div class="container">
+          <h2 class="mb-5">Das Skript zum Mitlesen</h2>
+          <div class="skript">
+            <p class="geraeusch">[Geräusch: Sphärische Weltraumklänge]</p>
+            <p>„Alles, was du bisher im Fernsehen gesehen hast, war ein Irrtum – ab sofort gibt es nur noch einen Fernsehsender. Willkommen bei Intercable!“</p>
+            <p class="geraeusch">[Geräusch: Intercable-Jingle, rückwärts abgespielt]</p>
+            <p>„Hier gibt es immer noch eure Lieblingssendungen, nur etwas alternativ. Dein geliebtes Bauer sucht Frau findest du nun in der Ausführung Hai sucht Seepferdchen, in der Dimension 1000, wo du ins Unterwasserleben abtauchst und die fragwürdige Partnersuche in Atlantis hautnah erlebst.“</p>
+            <p class="geraeusch">[Geräusch: Blubbern unter Wasser, dann Fernsehrauschen beim Umschalten]</p>
+            <p>„Zudem findest du auch brandneue Sendungen bei uns, wie TripppleP. Wir präsentieren: Dimension 62, wo Bigfoot seine eigene Kochshow führt, von Pizza über Pasta bis hin zu leckeren Passanten.“</p>
+            <p class="geraeusch">[Geräusch: Italienische Tarantella, dann schaltet ein Röhrenfernseher aus]</p>
+            <p>„Unser Universum, deine Unterhaltung, und das Ganze kostet dich nur schlappe 100 Euro im Dauer-Abo.“</p>
+            <p class="geraeusch">[Geräusch: Kassenklingeln]</p>
+            <p>„Weil du Schnäppchen liebst.“</p>
+            <p class="geraeusch">[Geräusch: Kurzer Technik-Sound]</p>
+            <p>„Intercable – Fernsehen mit Grenzen. Jetzt dauerhaft empfangen.“</p>
+            <p class="geraeusch">[Geräusch: Intercable-Jingle, wird leiser]</p>
+            <p>„Kündigung ausgeschlossen.“ (verzerrt geflüstert)</p>
+          </div>
         </div>
       </section>
     </main>
