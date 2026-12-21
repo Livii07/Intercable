@@ -1,0 +1,322 @@
+/* Intercable: gemeinsame Gestaltung aller Seiten */
+
+/* 1. Farben, Schriften und Rahmen für Bootstrap
+   (:root statt html, weil Bootstrap seine eigenen Werte auch in :root setzt) */
+:root {
+  /* Farbpalette der Kampagne */
+  --rot: #8f2028;
+  --rot-dunkel: #741820;
+  --schwarz: #191919;
+  --beige: #e9e1d2;
+  --grau: #77736d;
+  --gold: #b69a62;
+
+  --bs-body-bg: var(--schwarz);
+  --bs-body-bg-rgb: 25, 25, 25;
+  --bs-body-color: var(--beige);
+  --bs-body-color-rgb: 233, 225, 210;
+  --bs-primary: var(--rot);
+  --bs-primary-rgb: 143, 32, 40;
+  --bs-secondary: var(--grau);
+  --bs-secondary-rgb: 119, 115, 109;
+  --bs-dark-rgb: 25, 25, 25;
+  --bs-light-rgb: 233, 225, 210;
+  --bs-link-color-rgb: 233, 225, 210;
+  --bs-link-hover-color-rgb: 182, 154, 98;
+  --bs-border-color: var(--grau);
+  --bs-heading-color: inherit;
+
+  --bs-body-font-family: "Source Sans 3", "Segoe UI", sans-serif;
+  --bs-body-font-size: 1.125rem;
+  --bs-body-line-height: 1.55;
+  --titelschrift: "Oswald", "Arial Narrow", sans-serif;
+}
+
+/* 2. Grundelemente */
+h1, h2, h3 {
+  font-family: var(--titelschrift);
+  font-weight: 700;
+  line-height: 1.1;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+h1 { font-size: clamp(2.6rem, 6vw, 5.2rem); }
+h2 { font-size: clamp(2rem, 4vw, 3.4rem); }
+
+main p:not(.container), footer p { max-width: 38em; }
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.abschnitt { padding: clamp(3.5rem, 8vw, 7rem) 0; }
+
+/* Helle Abschnitte wie vergilbtes Papier */
+.papier {
+  background-color: var(--beige);
+  color: var(--schwarz);
+}
+
+.papier h2 { color: var(--rot); }
+
+/* 3. Satire-Hinweis, steht auf jeder Seite ganz oben */
+.satire {
+  background-color: var(--beige);
+  color: var(--schwarz);
+  padding: 0.5rem 0;
+}
+
+.satire p {
+  margin: 0 auto;
+  text-align: center;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+/* 4. Navigation */
+.navbar {
+  --bs-navbar-padding-y: 0.75rem;
+  background-color: var(--schwarz);
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--titelschrift);
+  font-size: 1.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.navbar-brand img { height: 3rem; width: auto; }
+
+.navbar .nav-link {
+  --bs-nav-link-padding-y: 0.6rem;
+  font-family: var(--titelschrift);
+  font-size: 1.1rem;
+  color: var(--beige);
+  transition: transform 0.18s ease;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link:focus { color: var(--beige); transform: scale(1.12); }
+
+.navbar .nav-link.active {
+  color: var(--beige);
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.4em;
+}
+
+/* 5. Knöpfe: werden beim Darüberfahren größer */
+.btn {
+  --bs-btn-font-family: var(--titelschrift);
+  --bs-btn-font-size: 1.15rem;
+  --bs-btn-font-weight: 500;
+  --bs-btn-padding-x: 1.5rem;
+  --bs-btn-padding-y: 0.7rem;
+  --bs-btn-border-radius: 0;
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.btn:hover, .btn:focus-visible { transform: scale(1.08); }
+.btn:active { transform: scale(0.97); }
+
+.btn-primary {
+  --bs-btn-bg: var(--rot);
+  --bs-btn-color: var(--beige);
+  --bs-btn-border-color: var(--rot);
+  --bs-btn-hover-bg: var(--rot-dunkel);
+  --bs-btn-hover-color: var(--beige);
+  --bs-btn-hover-border-color: var(--rot-dunkel);
+  --bs-btn-active-bg: var(--rot-dunkel);
+  --bs-btn-active-color: var(--beige);
+  --bs-btn-active-border-color: var(--rot-dunkel);
+}
+
+.btn-light {
+  --bs-btn-bg: var(--beige);
+  --bs-btn-color: var(--schwarz);
+  --bs-btn-border-color: var(--beige);
+  --bs-btn-hover-bg: #ffffff;
+  --bs-btn-hover-color: var(--schwarz);
+  --bs-btn-hover-border-color: #ffffff;
+  --bs-btn-active-bg: #ffffff;
+  --bs-btn-active-color: var(--schwarz);
+  --bs-btn-active-border-color: #ffffff;
+}
+
+.btn-outline-dark {
+  --bs-btn-color: var(--schwarz);
+  --bs-btn-border-color: var(--schwarz);
+  --bs-btn-hover-bg: var(--schwarz);
+  --bs-btn-hover-color: var(--beige);
+  --bs-btn-hover-border-color: var(--schwarz);
+  --bs-btn-active-bg: var(--schwarz);
+  --bs-btn-active-color: var(--beige);
+}
+
+/* 6. Startbild: rotes Plakat mit Strahlen, die hinter dem Fernseher entspringen */
+.plakat {
+  background-color: var(--rot);
+  background-image: repeating-conic-gradient(from 0deg at 72% 48%, var(--rot-dunkel) 0deg 7deg, var(--rot) 7deg 15deg);
+  padding: clamp(2rem, 5vw, 4.5rem) 0;
+  overflow: hidden;
+}
+
+.lead { font-size: 1.35rem; font-weight: 400; }
+
+.fernseher {
+  background-color: var(--schwarz);
+  padding: clamp(0.6rem, 1.5vw, 1.1rem);
+  border-radius: 1.5rem;
+  box-shadow: 0 1.5rem 0 -0.5rem rgba(25, 25, 25, 0.35);
+}
+
+.fernseher figure { margin: 0; }
+
+.fernseher img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 0.9rem;
+}
+
+.fernseher figcaption {
+  min-height: 5.4rem;
+  padding: 0.9rem 0.5rem 0;
+  line-height: 1.4;
+}
+
+.fernseher figcaption strong {
+  display: block;
+  font-family: var(--titelschrift);
+  font-size: 1.35rem;
+  color: var(--gold);
+}
+
+/* Bildrauschen beim Umschalten, wird in script.js kurz eingeschaltet */
+.fernseher .carousel { position: relative; }
+
+.rauschen {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 0.9rem;
+  background-color: var(--grau);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(25, 25, 25, 0.7) 0 2px, transparent 2px 5px),
+    repeating-linear-gradient(87deg, rgba(233, 225, 210, 0.45) 0 1px, transparent 1px 4px, rgba(25, 25, 25, 0.5) 4px 7px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rauschen.an { opacity: 1; }
+
+.fernbedienung {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.75rem 0.5rem 0.25rem;
+}
+
+.meldung {
+  min-height: 1.6em;
+  margin: 0.5rem 0.5rem 0;
+}
+
+/* 7. Höher, schneller, weiter: jedes Wort zeigt, was es bedeutet */
+.motto { margin-top: 0; }
+
+.motto h3 {
+  font-size: clamp(2.6rem, 4.6vw, 4rem);
+  color: var(--gold);
+}
+
+.schneller h3 { width: fit-content; transform: skewX(-14deg); transform-origin: left bottom; }
+.weiter h3 { letter-spacing: 0.18em; }
+
+@media (min-width: 992px) {
+  .hoeher { margin-top: 3rem; }
+  .schneller, .weiter { margin-top: 8rem; }
+}
+
+/* 8. Fernseherwand */
+.wand {
+  display: flex;
+  align-items: flex-end;
+  min-height: min(80vh, 46rem);
+  background: var(--schwarz) url("images/fernseherwand.jpg") center 35% / cover no-repeat;
+}
+
+.wand .container {
+  margin: 0 auto;
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+  font-family: var(--titelschrift);
+  font-size: clamp(1.8rem, 4.5vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.wand .streifen { width: 100%; background-color: var(--rot); }
+
+/* 9. Abo */
+.preis {
+  font-family: var(--titelschrift);
+  font-size: clamp(5rem, 15vw, 11.5rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--rot);
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* 10. Testbild für Seiten, die noch nicht fertig sind */
+.testbild { display: flex; height: 9rem; margin-bottom: 2.5rem; }
+.testbild span { flex: 1; }
+.testbild span:nth-child(1) { background-color: var(--beige); }
+.testbild span:nth-child(2) { background-color: var(--gold); }
+.testbild span:nth-child(3) { background-color: var(--grau); }
+.testbild span:nth-child(4) { background-color: var(--rot); }
+.testbild span:nth-child(5) { background-color: var(--rot-dunkel); }
+.testbild span:nth-child(6) { background-color: #000000; }
+
+/* 11. Fußbereich */
+footer {
+  padding: 3rem 0;
+  border-top: 1px solid var(--grau);
+}
+
+footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+footer li a { display: inline-block; padding: 0.4rem 0; transition: transform 0.18s ease; }
+footer li a:hover, footer li a:focus { transform: scale(1.1); }
+
+/* 12. Wer Bewegungen im System ausschaltet, sieht auch hier keine */
+@media (prefers-reduced-motion: reduce) {
+  .btn, .btn:hover, .btn:focus-visible, .btn:active,
+  .navbar .nav-link, .navbar .nav-link:hover, .navbar .nav-link:focus,
+  footer li a, footer li a:hover, footer li a:focus {
+    transition: none;
+    transform: none;
+  }
+
+  .rauschen.an { opacity: 0; }
+}

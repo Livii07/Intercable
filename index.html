@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intercable: Alternatives Fernsehen ohne Alternativen</title>
+    <meta name="description" content="Satirische Kampagne für Intercable, das interdimensionale Fernsehen ohne Alternativen.">
+    <link rel="icon" href="images/logo-rot.svg" type="image/svg+xml">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Schriften: Oswald und Source Sans 3 -->
+    <link href="https://cdn.jsdelivr.net/npm/@fontsource/oswald@5/latin-500.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/@fontsource/oswald@5/latin-700.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/@fontsource/source-sans-3@5/latin-400.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/@fontsource/source-sans-3@5/latin-700.css" rel="stylesheet">
+
+    <!-- Eigene Gestaltung -->
+    <link href="styles.css" rel="stylesheet">
+  </head>
+  <body id="oben">
+    <a class="visually-hidden-focusable" href="#inhalt">Zum Hauptinhalt</a>
+
+    <header>
+      <!-- Satire-Hinweis -->
+      <div class="satire">
+        <p class="container"><strong>Achtung, Satire!</strong> Intercable ist frei erfunden. Nichts hier ist wahr, auch wenn es behauptet wird.</p>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="navbar navbar-expand-lg" data-bs-theme="dark" aria-label="Hauptmenü">
+        <div class="container">
+          <a class="navbar-brand" href="index.html">
+            <img src="images/logo.svg" alt="" width="984" height="1130">
+            Intercable
+          </a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menue" aria-controls="menue" aria-expanded="false" aria-label="Menü öffnen oder schließen">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="menue">
+            <ul class="navbar-nav ms-auto gap-lg-3">
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="dimensionen.html">Dimensionen</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="radiospot.html">Radiospot</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="ueber.html">Über Intercable</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="quellen.html">Quellen</a>
+            </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main id="inhalt">
+      <!-- Startbild mit Slogan und Fernseher -->
+      <section class="plakat">
+        <div class="container">
+          <div class="row align-items-center gy-5">
+            <div class="col-lg-5">
+              <h1>Alternatives Fernsehen ohne Alternativen</h1>
+              <p class="lead my-4">Intercable empfängt jede Dimension des Universums. Umschalten darfst du selbst. Was du davon hältst, übernehmen wir.</p>
+              <a class="btn btn-light" href="dimensionen.html">Dimensionen ansehen</a>
+            </div>
+            <div class="col-lg-7">
+              <div class="fernseher">
+                <!-- Bootstrap-Karussell: jede Dimension ist ein Bild -->
+                <div id="fernseher" class="carousel slide carousel-fade" data-bs-interval="false" role="group" aria-label="Fernseher mit Dimensionen">
+                  <div class="carousel-inner" aria-live="polite">
+                  <div class="carousel-item active">
+                    <figure>
+                      <img src="images/dimension-42.jpg" width="1400" height="788" alt="Zeichnung: Ein Echsenmensch in Uniform vor einer Stadt mit roten Bannern und Raumschiffen. Einblendung: Eilmeldung, Echsenmenschen regieren die Welt.">
+                      <figcaption><strong>Dimension 42</strong> Echsenmenschen regieren die Welt. Erste Anordnungen sind bereits in Kraft.</figcaption>
+                    </figure>
+                  </div>
+                  <div class="carousel-item">
+                    <figure>
+                      <img src="images/dimension-51.jpg" width="1400" height="788" alt="Zeichnung: Ein erschöpfter Außerirdischer sitzt vor Aktenstapeln, daneben moderiert ein General eine Quizshow. Einblendung: Area 51, Bürokratie statt Geheimnis.">
+                      <figcaption><strong>Dimension 51</strong> Area 51 ist die Hauptstadt der Bürokratie. Formulare bitte in dreifacher Ausfertigung.</figcaption>
+                    </figure>
+                  </div>
+                  <div class="carousel-item">
+                    <figure>
+                      <img src="images/dimension-1969.jpg" width="1400" height="788" alt="Zeichnung: Ein Regisseur mit Megafon dirigiert einen Astronauten in einer Mondkulisse. Einblendung: Mondlandung war nur ein Filmset!">
+                      <figcaption><strong>Dimension 1969</strong> Die Mondlandung war nur ein Filmset. Heute regiert das Studio die Welt.</figcaption>
+                    </figure>
+                  </div>
+                  <div class="carousel-item">
+                    <figure>
+                      <img src="images/dimension-00.jpg" width="1400" height="788" alt="Zeichnung: Eine Reporterin steht am Rand der flachen Erde, daneben erklärt ein Frosch das Wetter. Einblendung: Die Scheibe ist kein Spielplatz.">
+                      <figcaption><strong>Dimension 00</strong> Die Erde ist eine Scheibe und kein Spielplatz. Am Rand gilt Sicherheitsseilpflicht.</figcaption>
+                    </figure>
+                  </div>
+                  <div class="carousel-item">
+                    <figure>
+                      <img src="images/dimension-23.jpg" width="1400" height="788" alt="Zeichnung: Eine Frau in schwarzer Kapuzenrobe moderiert unter einem leuchtenden Auge im Dreieck. Einblendung: Die Dreiecks-Ordnung regiert!">
+                      <figcaption><strong>Dimension 23</strong> Kapuzenmänner regieren, gekocht wird ausschließlich in Dreiecksform. Zufall?</figcaption>
+                    </figure>
+                  </div>
+                  <div class="carousel-item">
+                    <figure>
+                      <img src="images/dimension-10000.jpg" width="1400" height="788" alt="Zeichnung: Drei Gäste diskutieren in einer Glaskuppel vor einer Stadt unter Wasser. Einblendung: Trockene Luft, Gesundheitsrisiko?">
+                      <figcaption><strong>Dimension 10000</strong> Atlantis debattiert unter Wasser, ob trockene Luft überhaupt gesund ist.</figcaption>
+                    </figure>
+                  </div>
+                  </div>
+                  <div class="rauschen"></div>
+                </div>
+                <div class="fernbedienung" role="group" aria-label="Fernbedienung">
+                  <button class="btn btn-light" type="button" data-bs-target="#fernseher" data-bs-slide="prev">Zurück</button>
+                  <button class="btn btn-light" type="button" data-bs-target="#fernseher" data-bs-slide="next">Weiter</button>
+                  <button class="btn btn-primary ms-auto" type="button" id="aus">Aus</button>
+                </div>
+                <p class="meldung" id="meldung" role="status"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Was ist Intercable? -->
+      <section class="abschnitt papier">
+        <div class="container">
+          <div class="row align-items-center gy-5">
+            <div class="col-lg-6">
+              <img class="img-fluid" src="images/fotomontage.jpg" width="1435" height="1076" alt="Eine Hand richtet eine Fernbedienung auf einen Fernseher. Auf dem Bildschirm lädt vor einem violetten Sternennebel eine Dimension, oben rechts steht das Intercable-Logo.">
+            </div>
+            <div class="col-lg-6 ps-lg-5">
+              <h2>Unsere Realität ist deine Realität</h2>
+              <p>Früher hatten Fernseher Sender. Intercable hat Dimensionen. Mit einer einzigen Fernbedienung springst du von Universum zu Universum, und überall läuft die Wahrheit.</p>
+              <p>Welche Wahrheit, haben wir bereits für dich entschieden.</p>
+              <a class="btn btn-primary mt-2" href="ueber.html">Mehr über Intercable</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Kursmotto -->
+      <section class="abschnitt">
+        <div class="container">
+          <h2>Ein Universum, eine Meinung</h2>
+          <div class="row gy-5 gx-lg-5 motto">
+            <div class="col-lg-4 hoeher">
+              <h3>Höher</h3>
+              <p>Ein Planet war uns zu wenig. Intercable steht über allen Ländern, allen Welten und allen Zweifeln.</p>
+            </div>
+            <div class="col-lg-4 schneller">
+              <h3>Schneller</h3>
+              <p>Ein Knopfdruck, nächste Realität. So schnell, dass zum Nachdenken keine Zeit bleibt.</p>
+            </div>
+            <div class="col-lg-4 weiter">
+              <h3>Weiter</h3>
+              <p>Unendlich viele Dimensionen. Du landest trotzdem immer bei uns: Fernsehen mit Grenzen.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Fernseherwand mit Werbespruch -->
+      <section class="wand" aria-label="Werbespruch">
+        <div class="streifen">
+          <p class="container">Pluralität war gestern. Jetzt kommt Intercable.</p>
+        </div>
+      </section>
+
+      <!-- Abo und Radiospot -->
+      <section class="abschnitt papier">
+        <div class="container">
+          <div class="row align-items-center gy-4">
+            <div class="col-lg-7">
+              <p class="preis">100 Euro</p>
+            </div>
+            <div class="col-lg-5">
+              <h2>Weil du Schnäppchen liebst</h2>
+              <p>So viel kostet Intercable im Dauer-Abo. Unser Radiospot erklärt dir in 39 Sekunden, warum du es schon abgeschlossen hast. Kündigung ausgeschlossen.</p>
+              <div class="d-flex flex-wrap gap-3 mt-4">
+                <a class="btn btn-primary" href="radiospot.html">Zum Radiospot</a>
+                <a class="btn btn-outline-dark" href="agb.html">Kleingedrucktes lesen</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <p><strong>Intercable ist ein Satireprojekt</strong> aus dem Kurs Grundlagen der Medieninformatik 1 an der Universität Bremen. Sender, Sendungen und Abo gibt es nicht.</p>
+        <ul>
+          <li><a href="impressum.html">Impressum</a></li>
+          <li><a href="datenschutz.html">Datenschutz</a></li>
+          <li><a href="agb.html">AGB</a></li>
+          <li><a href="quellen.html">Quellen</a></li>
+          <li><a href="#oben">Nach oben</a></li>
+        </ul>
+      </div>
+    </footer>
+
+    <!-- Eigenes Skript für den Fernseher -->
+    <script src="script.js"></script>
+  </body>
+</html>
