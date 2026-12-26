@@ -40,9 +40,10 @@ if (sendung) {
 
   zeigeRauschen(programm);
 
-  // Beim Öffnen die Dimension zeigen, die angeklickt wurde
+  // Beim Öffnen die Dimension zeigen, die angeklickt wurde, oder eine zufällige
   sendung.addEventListener("show.bs.modal", (ereignis) => {
-    const platz = Number(ereignis.relatedTarget.dataset.platz);
+    const wahl = ereignis.relatedTarget.dataset.platz;
+    const platz = wahl === "zufall" ? Math.floor(Math.random() * bilder.length) : Number(wahl);
     bilder.forEach((bild, nummer) => bild.classList.toggle("active", nummer === platz));
   });
 

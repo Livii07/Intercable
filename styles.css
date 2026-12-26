@@ -44,10 +44,14 @@
   --bs-body-font-family: "Source Sans 3", "Segoe UI", sans-serif;
   --bs-body-font-size: 1.125rem;
   --bs-body-line-height: 1.55;
+  --korn: url("images/korn.png");
+  --rund: 1.75rem;
   --titelschrift: "Oswald", "Arial Narrow", sans-serif;
 }
 
 /* 2. Grundelemente */
+body { background-image: var(--korn); }
+
 h1, h2, h3 {
   font-family: var(--titelschrift);
   font-weight: 700;
@@ -71,10 +75,18 @@ main p:not(.container), footer p { max-width: 38em; }
 /* Helle Abschnitte wie vergilbtes Papier */
 .papier {
   background-color: var(--beige);
+  background-image: var(--korn);
   color: var(--schwarz);
 }
 
 .papier h2 { color: var(--rot); }
+
+/* Überschrift mit doppelter Linie wie in alten Zeitungen */
+.rubrik {
+  margin-bottom: 2rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 6px double var(--schwarz);
+}
 
 /* 3. Satire-Hinweis, steht auf jeder Seite ganz oben */
 .satire {
@@ -90,37 +102,46 @@ main p:not(.container), footer p { max-width: 38em; }
   line-height: 1.35;
 }
 
-/* 4. Navigation */
+/* 4. Navigation: Reiter wie auf einem Karteikasten */
 .navbar {
   --bs-navbar-padding-y: 0.75rem;
   background-color: var(--schwarz);
+  border-bottom: 6px double var(--gold);
 }
 
 .navbar-brand img {
   width: clamp(11rem, 18vw, 15rem);
   height: auto;
+  filter: sepia(0.75) saturate(1.3);
   transition: transform 0.18s ease;
 }
 
 .navbar-brand:hover img, .navbar-brand:focus img { transform: scale(1.05); }
 
 .navbar .nav-link {
-  --bs-nav-link-padding-y: 0.6rem;
+  --bs-nav-link-padding-y: 0.7rem;
+  --bs-navbar-nav-link-padding-x: 1.25rem;
+  padding-left: 1.25rem;
   font-family: var(--titelschrift);
   font-size: 1.1rem;
   color: var(--beige);
+  border-radius: 1rem 1rem 0 0;
+  transform-origin: center bottom;
   transition: transform 0.18s ease;
 }
 
 .navbar .nav-link:hover,
 .navbar .nav-link:focus { color: var(--beige); transform: scale(1.12); }
 
-.navbar .nav-link.active {
-  color: var(--beige);
-  text-decoration: underline;
-  text-decoration-color: var(--gold);
-  text-decoration-thickness: 3px;
-  text-underline-offset: 0.4em;
+.navbar .nav-link.active { background-color: var(--beige); color: var(--schwarz); }
+
+@media (min-width: 992px) {
+  .navbar { --bs-navbar-padding-y: 0.6rem; }
+  .navbar .navbar-collapse { align-self: flex-end; margin-bottom: -0.6rem; }
+}
+
+@media (max-width: 991.98px) {
+  .navbar .nav-link { border-radius: 2rem; }
 }
 
 /* 5. Knöpfe: werden beim Darüberfahren größer */
@@ -130,7 +151,8 @@ main p:not(.container), footer p { max-width: 38em; }
   --bs-btn-font-weight: 500;
   --bs-btn-padding-x: 1.5rem;
   --bs-btn-padding-y: 0.7rem;
-  --bs-btn-border-radius: 0;
+  --bs-btn-border-radius: 2rem;
+  --bs-btn-border-width: 2px;
   transition: transform 0.18s ease, background-color 0.18s ease;
 }
 
@@ -171,12 +193,244 @@ main p:not(.container), footer p { max-width: 38em; }
   --bs-btn-active-color: var(--beige);
 }
 
-/* 6. Startbild: rotes Plakat mit Strahlen, die hinter dem Fernseher entspringen */
-.plakat {
+.btn-dark {
+  --bs-btn-bg: var(--schwarz);
+  --bs-btn-color: var(--beige);
+  --bs-btn-border-color: var(--schwarz);
+  --bs-btn-hover-bg: #000000;
+  --bs-btn-hover-color: var(--beige);
+  --bs-btn-hover-border-color: #000000;
+  --bs-btn-active-bg: #000000;
+  --bs-btn-active-color: var(--beige);
+  --bs-btn-active-border-color: #000000;
+}
+
+/* Rahmenknopf übernimmt die Schriftfarbe seiner Fläche */
+.btn-rahmen {
+  --bs-btn-color: inherit;
+  --bs-btn-border-color: currentcolor;
+  --bs-btn-hover-color: inherit;
+  --bs-btn-hover-border-color: currentcolor;
+  --bs-btn-active-color: inherit;
+  --bs-btn-active-border-color: currentcolor;
+}
+
+/* 6. Startseite: rote Bühne mit Strahlen und gebogener Senderwand */
+.buehne {
+  margin: 0.75rem;
+  padding: clamp(3rem, 6vw, 5rem) 0 clamp(2.5rem, 5vw, 4.5rem);
+  border-radius: 2rem;
   background-color: var(--rot);
-  background-image: repeating-conic-gradient(from 0deg at 72% 48%, var(--rot-dunkel) 0deg 7deg, var(--rot) 7deg 15deg);
-  padding: clamp(2rem, 5vw, 4.5rem) 0;
+  background-image: var(--korn), repeating-conic-gradient(from 0deg at 50% 78%, var(--rot-dunkel) 0deg 7deg, var(--rot) 7deg 15deg);
+  text-align: center;
   overflow: hidden;
+}
+
+.buehne h1 { max-width: 14em; margin: 0 auto; font-size: clamp(2.6rem, 6.6vw, 5.6rem); }
+.buehne .lead { margin: 1.5rem auto; }
+
+.knoepfe { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+
+.bogen {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 3rem;
+}
+
+.bogen a { transition: transform 0.25s ease; }
+
+.bogen img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 1rem;
+}
+
+.bogen a:hover, .bogen a:focus-visible { transform: scale(1.06); }
+
+@media (min-width: 768px) {
+  .bogen {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.6rem;
+    margin-top: 4.5rem;
+    padding: 0 6%;
+    perspective: 900px;
+  }
+
+  .bogen img { aspect-ratio: 4 / 5; }
+  .bogen a:nth-child(1) { transform: translateZ(120px) rotateY(38deg); }
+  .bogen a:nth-child(2) { transform: translateZ(40px) rotateY(24deg); }
+  .bogen a:nth-child(3) { transform: rotateY(8deg); }
+  .bogen a:nth-child(4) { transform: rotateY(-8deg); }
+  .bogen a:nth-child(5) { transform: translateZ(40px) rotateY(-24deg); }
+  .bogen a:nth-child(6) { transform: translateZ(120px) rotateY(-38deg); }
+  .bogen a:hover, .bogen a:focus-visible { transform: translateZ(140px); z-index: 1; }
+}
+
+/* Erklärung: Beiträge links, Kästen rechts */
+.beitrag { padding: 1.75rem 0; border-bottom: 1px solid var(--grau); }
+.rubrik + .beitrag { padding-top: 0; }
+.beitrag h3, .karte h3 { font-size: 1.75rem; }
+
+/* Fotos wie im alten Zeitungsdruck: entfärbt und mit Rasterpunkten */
+.druck { position: relative; overflow: hidden; border-radius: var(--rund); }
+.druck img { display: block; width: 100%; height: auto; filter: grayscale(1) sepia(0.45) contrast(1.1) brightness(1.35); }
+
+.druck::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(25, 25, 25, 0.5) 25%, transparent 28%);
+  background-size: 4px 4px;
+  mix-blend-mode: multiply;
+}
+
+.karte {
+  height: 100%;
+  padding: 1.5rem;
+  border: 2px solid var(--schwarz);
+  border-radius: var(--rund);
+}
+
+/* Kästen mit eingezogenen Ecken wie alte Urkunden */
+.kasten {
+  --farbe: var(--schwarz);
+  position: relative;
+  margin-bottom: 1.5rem;
+  padding: 2.25rem 2rem;
+  color: var(--beige);
+  background: radial-gradient(circle at var(--rund) var(--rund), transparent var(--rund), var(--farbe) calc(var(--rund) + 1px)) calc(-1 * var(--rund)) calc(-1 * var(--rund));
+}
+
+.kasten-rot { --farbe: var(--rot); }
+.papier .kasten h2 { color: var(--beige); font-size: 1.75rem; }
+
+.preis {
+  margin: 0;
+  font-family: var(--titelschrift);
+  font-size: clamp(4rem, 6.5vw, 5.6rem);
+  font-weight: 700;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.stempel {
+  position: absolute;
+  right: 0.5rem;
+  bottom: -2.5rem;
+  z-index: 1;
+  width: 8.5rem;
+  transform: rotate(-14deg);
+}
+
+@media (min-width: 992px) and (max-width: 1199.98px) { .stempel { width: 6.5rem; bottom: -3.75rem; } }
+
+.stempel circle { fill: var(--beige); stroke: var(--rot); stroke-width: 4; }
+
+.stempel text {
+  fill: var(--rot);
+  font-family: var(--titelschrift);
+  font-size: 21px;
+  font-weight: 500;
+}
+
+.stempel .mitte { font-size: 25px; font-weight: 700; text-anchor: middle; text-transform: uppercase; }
+.stempel .mitte:last-child { font-size: 17px; }
+
+.koepfe {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 0.75rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.papier .koepfe li a { display: block; color: var(--beige); text-decoration: none; transition: transform 0.18s ease; }
+.papier .koepfe li a:hover, .papier .koepfe li a:focus-visible { color: var(--beige); transform: scale(1.08); }
+
+.koepfe img {
+  display: block;
+  width: 100%;
+  max-width: 7.5rem;
+  height: auto;
+  margin: 0 auto 0.5rem;
+  border: 4px solid var(--gold);
+  border-radius: 50%;
+}
+
+/* Bedienungsanleitung: Fernseher vor geometrischen Formen, mit Etiketten */
+.geraet { overflow: hidden; }
+
+.aufbau { position: relative; padding: 2.5rem 0 1rem; }
+
+.aufbau::before, .aufbau::after {
+  content: "";
+  position: absolute;
+  background-color: var(--gold);
+}
+
+.aufbau::before { top: 0; right: -2rem; width: 60%; aspect-ratio: 1; border-radius: 50%; }
+.aufbau::after { bottom: -1.5rem; left: -1.5rem; width: 45%; height: 45%; background-color: var(--rot); border-radius: 0 0 0 8rem; }
+.aufbau .fernseher { position: relative; z-index: 1; border: 4px solid var(--beige); }
+
+/* Etiketten: kleine Zettel, die etwas beschriften */
+.etikett {
+  position: absolute;
+  z-index: 2;
+  margin: 0;
+  padding: 0.35rem 1rem;
+  border: 2px solid var(--schwarz);
+  border-radius: 2rem;
+  background-color: var(--beige);
+  color: var(--schwarz);
+  font-family: var(--titelschrift);
+  line-height: 1.35;
+}
+
+.etikett-bild { top: 1.4rem; left: 8%; }
+.etikett-weiter { bottom: 0; left: 6%; }
+.etikett-aus { bottom: 0; right: 4%; }
+
+@media (max-width: 575.98px) { .etikett-weiter { display: none; } }
+
+/* Farbflächen: Startseite, Dimensionen und Team */
+.flaechen { display: grid; }
+
+.flaeche {
+  position: relative;
+  padding: clamp(2rem, 4vw, 3.5rem);
+  overflow: hidden;
+}
+
+.flaeche h2, .flaeche h3 { font-size: clamp(1.9rem, 2.8vw, 2.75rem); }
+.flaeche p:last-child { margin-bottom: 0; }
+.flaeche svg { display: block; width: 9rem; margin-bottom: 1.5rem; fill: currentcolor; }
+.rot { background-color: var(--rot); }
+.schwarz { background-color: var(--schwarz); }
+.gold { background-color: var(--gold); color: var(--schwarz); }
+.hell { background-color: var(--beige); color: var(--schwarz); }
+
+@media (min-width: 992px) {
+  .flaechen { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.spruch { padding: clamp(3rem, 7vw, 6rem) 0; }
+
+.spruch p {
+  margin-bottom: 0;
+  font-family: var(--titelschrift);
+  font-size: clamp(2rem, 5.6vw, 4.8rem);
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  text-transform: uppercase;
+  text-wrap: balance;
 }
 
 .lead { font-size: 1.35rem; font-weight: 400; }
@@ -244,38 +498,93 @@ main p:not(.container), footer p { max-width: 38em; }
   margin: 0.5rem 0.5rem 0;
 }
 
-/* 7. Dimensionen: Senderwand und Pop-up */
-.sender {
-  display: block;
-  width: 100%;
+/* 7. Dimensionen: Titelbild, Zahlen, Farbflächen und Pop-up */
+.titelbild {
+  background-color: var(--gold);
+  background-image: var(--korn), repeating-conic-gradient(from 0deg at 72% 70%, rgba(233, 225, 210, 0.28) 0deg 7deg, transparent 7deg 15deg);
+  color: var(--schwarz);
+}
+
+.titelbild .container { position: relative; padding-top: 3rem; }
+.titelbild h1 { font-size: clamp(2.8rem, 7vw, 6rem); }
+
+.echse { position: relative; display: block; width: 100%; max-width: 30rem; height: auto; margin: 1rem auto 0; }
+
+.zufall { position: absolute; left: 0.75rem; bottom: -1.6rem; z-index: 1; }
+
+@media (min-width: 992px) {
+  .titelbild .container { display: flex; align-items: flex-end; min-height: 34rem; padding-top: 2.5rem; }
+  .titeltext { flex: 0 0 44%; align-self: center; padding-bottom: 3rem; }
+  .echse { flex: 1 1 auto; width: 56%; max-width: none; margin: 0 -2rem 0 0; }
+}
+
+.zahlen { padding: 4.5rem 0 3rem; }
+
+.zahlen ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.zahlen button {
   padding: 0;
   border: 0;
   background: none;
-  color: var(--beige);
+  color: var(--schwarz);
   text-align: left;
-  transition: transform 0.2s ease;
+  line-height: 1.3;
+  transform-origin: left center;
+  transition: transform 0.18s ease;
 }
 
-.sender:hover, .sender:focus-visible { transform: scale(1.05); }
+.zahlen button:hover, .zahlen button:focus-visible { transform: scale(1.1); }
 
-.sender img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  margin-bottom: 0.75rem;
-  border-radius: 1rem;
-}
-
-.sender-nummer, .sender-titel {
+.zahlen strong {
   display: block;
   font-family: var(--titelschrift);
-  line-height: 1.25;
+  font-size: clamp(3rem, 5.6vw, 4.75rem);
+  line-height: 1.1;
+  color: var(--rot);
 }
 
-.sender-nummer { font-size: 1.75rem; font-weight: 700; color: var(--gold); }
-.sender-titel { font-size: 1.25rem; font-weight: 500; }
+@media (min-width: 768px) { .zahlen ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1200px) { .zahlen ul { grid-template-columns: repeat(6, auto); justify-content: space-between; } }
+
+.welt { display: grid; overflow: hidden; scroll-margin-top: 1rem; }
+.welt img { width: 100%; height: 100%; min-height: 17rem; max-height: 24rem; object-fit: cover; transform: scale(1.07); }
+.welt .flaeche { z-index: 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
+.welt h2 { font-size: clamp(1.7rem, 2.1vw, 2.2rem); }
+.welt h2 span { display: block; font-size: 1.25rem; font-weight: 500; }
+.welt .btn { margin-top: 0.75rem; }
+
+/* Verspielte Ecke: ein Viertelkreis in jeder Textfläche */
+.welt .flaeche::after {
+  content: "";
+  position: absolute;
+  right: -3.5rem;
+  bottom: -3.5rem;
+  width: 7rem;
+  height: 7rem;
+  border-radius: 50%;
+  background-color: currentcolor;
+}
+
+@media (min-width: 768px) {
+  .welt { grid-template-columns: repeat(2, minmax(0, 1fr)); min-height: 21rem; }
+  .welt img { min-height: 0; }
+}
+
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .welt:nth-child(even) .flaeche { order: 2; }
+}
+
+@media (min-width: 1200px) {
+  .welten { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .welt:nth-child(4n + 3) .flaeche, .welt:nth-child(4n) .flaeche { order: 2; }
+}
 
 .modal { --bs-backdrop-opacity: 0.85; }
 
@@ -335,7 +644,18 @@ main p:not(.container), footer p { max-width: 38em; }
 /* 8. Radiospot: Player und Skript */
 .radio {
   padding: clamp(1.25rem, 3vw, 2rem);
+  border: 4px solid var(--beige);
+  border-radius: 2rem;
   background-color: var(--rot);
+  background-image: var(--korn);
+}
+
+/* Lautsprecher aus gestanzten Löchern */
+.lautsprecher {
+  height: 4.5rem;
+  margin-bottom: 1.5rem;
+  border-radius: 2.25rem;
+  background: var(--rot-dunkel) radial-gradient(var(--schwarz) 32%, transparent 36%) 0 0 / 0.75rem 0.75rem;
 }
 
 .radio h2 { font-size: 1.75rem; }
@@ -355,6 +675,7 @@ main p:not(.container), footer p { max-width: 38em; }
   max-width: 19rem;
   height: auto;
   margin: 2rem auto -5rem;
+  border: 0.6rem solid var(--beige);
 }
 
 .spot .radio { padding-top: 6.5rem; }
@@ -371,6 +692,7 @@ main p:not(.container), footer p { max-width: 38em; }
 
   .spot-plakat {
     grid-area: 1 / 2 / 4 / 3;
+    align-self: end;
     max-width: none;
     margin: 0 0 0 -2.5rem;
   }
@@ -396,12 +718,57 @@ main p:not(.container), footer p { max-width: 38em; }
 .quellen h3 { font-size: 1.35rem; font-weight: 500; text-transform: none; }
 .quellen p { margin: 0; overflow-wrap: anywhere; }
 
+/* Amtliche Dokumente: doppelter Rahmen wie bei einer Urkunde */
+.urkunde {
+  padding: clamp(1.25rem, 5vw, 4rem);
+  border: 8px double var(--schwarz);
+  border-radius: var(--rund);
+}
+
 .papier .impressum-titel { margin-top: 2.5rem; font-size: 1.6rem; }
 
-/* 10. AGB und Über Intercable */
+/* 10. Über uns und AGB */
 .ernst { background-color: var(--rot); }
 
-.team h3 { font-size: 1.75rem; color: var(--gold); }
+.kabel { display: block; width: 100%; height: auto; }
+.kabel path { fill: none; stroke: var(--rot); stroke-width: 4; stroke-linecap: round; }
+.kabel .stecker { fill: var(--rot); }
+.kabel rect { fill: var(--schwarz); }
+.kabel text { fill: var(--beige); font-family: var(--titelschrift); font-size: 24px; font-weight: 500; text-anchor: middle; }
+
+.paar { display: grid; }
+.paartext { align-self: center; padding: clamp(2rem, 5vw, 5rem); }
+.kerbe { position: relative; margin: 0.75rem; }
+
+.kerbe img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 32rem;
+  object-fit: cover;
+  filter: sepia(0.35) contrast(1.05);
+}
+
+/* Eingezogene Ecken und Mittelkerben über dem Foto */
+.kerbe::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  background:
+    radial-gradient(circle at 0 0, var(--schwarz) 2.5rem, transparent 2.55rem),
+    radial-gradient(circle at 100% 0, var(--schwarz) 2.5rem, transparent 2.55rem),
+    radial-gradient(circle at 0 100%, var(--schwarz) 2.5rem, transparent 2.55rem),
+    radial-gradient(circle at 100% 100%, var(--schwarz) 2.5rem, transparent 2.55rem),
+    radial-gradient(circle at 50% 0, var(--schwarz) 1.25rem, transparent 1.3rem),
+    radial-gradient(circle at 50% 100%, var(--schwarz) 1.25rem, transparent 1.3rem);
+}
+
+.kerbe .etikett { left: 3.25rem; bottom: 2rem; }
+
+@media (min-width: 992px) {
+  .paar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .umgekehrt .kerbe { order: 2; }
+}
 
 .paragrafen { margin: 0; padding: 0; list-style: none; }
 .paragrafen > li { padding: 1.75rem 0; border-bottom: 1px solid var(--grau); }
@@ -431,58 +798,10 @@ main p:not(.container), footer p { max-width: 38em; }
 .kleingedrucktes li { transform-origin: left center; transition: transform 0.18s ease; }
 .kleingedrucktes li:hover { transform: scale(1.12); }
 
-/* 11. Höher, schneller, weiter: jedes Wort zeigt, was es bedeutet */
-.motto { margin-top: 0; }
-
-.motto h3 {
-  font-size: clamp(2.6rem, 4.6vw, 4rem);
-  color: var(--gold);
-}
-
-.schneller h3 { width: fit-content; transform: skewX(-14deg); transform-origin: left bottom; }
-.weiter h3 { letter-spacing: 0.18em; }
-
-@media (min-width: 992px) {
-  .hoeher { margin-top: 3rem; }
-  .schneller, .weiter { margin-top: 8rem; }
-}
-
-/* 12. Fernseherwand */
-.wand {
-  display: flex;
-  align-items: flex-end;
-  min-height: min(80vh, 46rem);
-  background: var(--schwarz) url("images/fernseherwand.jpg") center 35% / cover no-repeat;
-}
-
-.wand .container {
-  margin: 0 auto;
-  padding-top: 1.5rem;
-  padding-bottom: 1.5rem;
-  font-family: var(--titelschrift);
-  font-size: clamp(1.8rem, 4.5vw, 3.6rem);
-  font-weight: 700;
-  line-height: 1.15;
-  text-transform: uppercase;
-}
-
-.wand .streifen { width: 100%; background-color: var(--rot); }
-
-/* 13. Abo */
-.preis {
-  font-family: var(--titelschrift);
-  font-size: clamp(5rem, 15vw, 11.5rem);
-  font-weight: 700;
-  line-height: 1;
-  color: var(--rot);
-  margin: 0;
-  white-space: nowrap;
-}
-
-/* 14. Fußbereich */
+/* 11. Fußbereich */
 footer {
   padding: 3rem 0;
-  border-top: 1px solid var(--grau);
+  border-top: 6px double var(--gold);
 }
 
 footer ul {
@@ -496,12 +815,14 @@ footer ul {
 footer li a { display: inline-block; padding: 0.4rem 0; transition: transform 0.18s ease; }
 footer li a:hover, footer li a:focus { transform: scale(1.1); }
 
-/* 15. Wer Bewegungen im System ausschaltet, sieht auch hier keine */
+/* 12. Wer Bewegungen im System ausschaltet, sieht auch hier keine */
 @media (prefers-reduced-motion: reduce) {
   .btn, .btn:hover, .btn:focus-visible, .btn:active,
   .navbar .nav-link, .navbar .nav-link:hover, .navbar .nav-link:focus,
   .navbar-brand img, .navbar-brand:hover img, .navbar-brand:focus img,
-  .sender, .sender:hover, .sender:focus-visible,
+  .bogen a, .bogen a:hover, .bogen a:focus-visible,
+  .papier .koepfe li a, .papier .koepfe li a:hover, .papier .koepfe li a:focus-visible,
+  .zahlen button, .zahlen button:hover, .zahlen button:focus-visible,
   .kleingedrucktes li, .kleingedrucktes li:hover,
   footer li a, footer li a:hover, footer li a:focus {
     transition: none;
