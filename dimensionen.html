@@ -47,6 +47,9 @@
               <a class="nav-link" href="ueber.html">Über uns</a>
             </li>
             <li class="nav-item">
+              <a class="nav-link" href="fragen.html">Q&amp;A</a>
+            </li>
+            <li class="nav-item">
               <a class="nav-link" href="quellen.html">Quellen</a>
             </li>
             </ul>
@@ -56,94 +59,84 @@
     </header>
 
     <main id="inhalt">
-      <!-- Titelbild mit Echsenmensch -->
+      <!-- Titelbild: Unendlichkeitszeichen statt einer einzelnen Dimension -->
       <section class="titelbild">
         <div class="container">
-          <div class="titeltext">
-            <h1>Wähle deine Dimension</h1>
-            <p class="lead">Andere Anbieter haben Sender. Wir haben ganze Universen. Such dir eins aus, bevor eins dich aussucht.</p>
+          <div class="row align-items-center gy-4">
+            <div class="col-lg-6">
+              <h1>Unendlich viele Dimensionen</h1>
+              <p class="lead">Andere Anbieter haben Sender. Wir haben ganze Universen, und es werden ständig mehr. Diese sechs sind nur Beispiele aus dem Programm.</p>
+              <button class="btn btn-dark" type="button" data-bs-toggle="modal" data-bs-target="#sendung" data-platz="zufall">Zufälliges Beispiel ansehen</button>
+            </div>
+            <div class="col-lg-6">
+              <svg class="unendlich" viewBox="-60 -40 720 380" role="img" aria-label="Ein großes Unendlichkeitszeichen mit zwei Etiketten: Hier bist du. Hier sind wir auch schon.">
+                <defs><path id="acht" d="M300 150C360 60 430 30 480 30A120 120 0 0 1 480 270C430 270 360 240 300 150S170 30 120 30A120 120 0 0 0 120 270C170 270 240 240 300 150Z"/></defs>
+                <use href="#acht" class="aussen"/><use href="#acht" class="mitte"/><use href="#acht" class="innen"/>
+                <g><rect x="50" y="8" width="150" height="44" rx="22"/><text x="125" y="38">Hier bist du</text></g>
+                <g><rect x="385" y="248" width="230" height="44" rx="22"/><text x="500" y="278">Hier sind wir auch schon</text></g>
+              </svg>
+            </div>
           </div>
-          <img class="echse" src="images/echse.png" width="864" height="562" alt="Ein Echsenmensch in Uniform blickt streng zur Seite.">
-          <button class="btn btn-dark zufall" type="button" data-bs-toggle="modal" data-bs-target="#sendung" data-platz="zufall">Zufällige Dimension einschalten</button>
         </div>
       </section>
 
-      <!-- Alle Dimensionen als große Zahlen -->
-      <section class="zahlen papier" aria-label="Alle Dimensionen">
-        <div class="container">
-          <ul>
-            <li>
-              <button type="button" data-bs-toggle="modal" data-bs-target="#sendung" data-platz="0"><strong>23</strong> Geheimbünde</button>
-            </li>
-            <li>
-              <button type="button" data-bs-toggle="modal" data-bs-target="#sendung" data-platz="1"><strong>42</strong> Die Echsenmenschen</button>
-            </li>
-            <li>
-              <button type="button" data-bs-toggle="modal" data-bs-target="#sendung" data-platz="2"><strong>51</strong> Area 51</button>
-            </li>
-            <li>
-              <button type="button" data-bs-toggle="modal" data-bs-target="#sendung" data-platz="3"><strong>62</strong> Bigfoot</button>
-            </li>
-            <li>
-              <button type="button" data-bs-toggle="modal" data-bs-target="#sendung" data-platz="4"><strong>1000</strong> Atlantis</button>
-            </li>
-            <li>
-              <button type="button" data-bs-toggle="modal" data-bs-target="#sendung" data-platz="5"><strong>1969</strong> Mondlandung</button>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- Farbflächen: Text und Bild im Wechsel -->
-      <section class="welten" aria-label="Dimensionen im Überblick">
+      <!-- Beispiele: jedes Bild ist vollständig zu sehen -->
+      <section class="welten" aria-label="Sechs Beispiele">
         <article class="welt" id="dimension-23">
+          <img src="images/dimension-23.jpg" width="1400" height="788" alt="">
           <div class="flaeche schwarz">
             <h2><span>Dimension 23</span> Geheimbünde</h2>
             <p>Kapuzenmänner regieren, gekocht wird ausschließlich in Dreiecksform. Zufall?</p>
-            <button class="btn btn-rahmen" type="button" data-bs-toggle="modal" data-bs-target="#sendung" data-platz="0">Einschalten<span class="visually-hidden">: Dimension 23</span></button>
+            <button class="btn btn-rahmen" type="button" data-bs-toggle="modal" data-bs-target="#sendung" data-platz="0">Mehr erfahren<span class="visually-hidden"> über Dimension 23</span></button>
           </div>
-          <img src="images/dimension-23.jpg" width="1400" height="788" alt="" style="object-position: 20% 40%">
         </article>
         <article class="welt" id="dimension-42">
+          <img src="images/dimension-42.jpg" width="1400" height="788" alt="">
           <div class="flaeche rot">
             <h2><span>Dimension 42</span> Die Echsenmenschen</h2>
             <p>Echsenmenschen regieren die Welt. Erste Anordnungen sind bereits in Kraft.</p>
-            <button class="btn btn-rahmen" type="button" data-bs-toggle="modal" data-bs-target="#sendung" data-platz="1">Einschalten<span class="visually-hidden">: Dimension 42</span></button>
+            <button class="btn btn-rahmen" type="button" data-bs-toggle="modal" data-bs-target="#sendung" data-platz="1">Mehr erfahren<span class="visually-hidden"> über Dimension 42</span></button>
           </div>
-          <img src="images/dimension-42.jpg" width="1400" height="788" alt="" style="object-position: 38% 30%">
         </article>
         <article class="welt" id="dimension-51">
+          <img src="images/dimension-51.jpg" width="1400" height="788" alt="">
           <div class="flaeche gold">
             <h2><span>Dimension 51</span> Area 51</h2>
             <p>Area 51 ist die Hauptstadt der Bürokratie. Formulare bitte in dreifacher Ausfertigung.</p>
-            <button class="btn btn-rahmen" type="button" data-bs-toggle="modal" data-bs-target="#sendung" data-platz="2">Einschalten<span class="visually-hidden">: Dimension 51</span></button>
+            <button class="btn btn-rahmen" type="button" data-bs-toggle="modal" data-bs-target="#sendung" data-platz="2">Mehr erfahren<span class="visually-hidden"> über Dimension 51</span></button>
           </div>
-          <img src="images/dimension-51.jpg" width="1400" height="788" alt="" style="object-position: 20% 40%">
         </article>
         <article class="welt" id="dimension-62">
-          <div class="flaeche schwarz">
+          <img src="images/dimension-62.jpg" width="1400" height="788" alt="">
+          <div class="flaeche gold">
             <h2><span>Dimension 62</span> Bigfoot</h2>
             <p>Bigfoot kocht in TripppleP: von Pizza über Pasta bis hin zu leckeren Passanten.</p>
-            <button class="btn btn-rahmen" type="button" data-bs-toggle="modal" data-bs-target="#sendung" data-platz="3">Einschalten<span class="visually-hidden">: Dimension 62</span></button>
+            <button class="btn btn-rahmen" type="button" data-bs-toggle="modal" data-bs-target="#sendung" data-platz="3">Mehr erfahren<span class="visually-hidden"> über Dimension 62</span></button>
           </div>
-          <img src="images/dimension-62.jpg" width="1400" height="788" alt="" style="object-position: 52% 30%">
         </article>
         <article class="welt" id="dimension-1000">
-          <div class="flaeche rot">
+          <img src="images/dimension-1000.jpg" width="1400" height="788" alt="">
+          <div class="flaeche schwarz">
             <h2><span>Dimension 1000</span> Atlantis</h2>
             <p>Hai sucht Seepferdchen: die fragwürdige Partnersuche in Atlantis.</p>
-            <button class="btn btn-rahmen" type="button" data-bs-toggle="modal" data-bs-target="#sendung" data-platz="4">Einschalten<span class="visually-hidden">: Dimension 1000</span></button>
+            <button class="btn btn-rahmen" type="button" data-bs-toggle="modal" data-bs-target="#sendung" data-platz="4">Mehr erfahren<span class="visually-hidden"> über Dimension 1000</span></button>
           </div>
-          <img src="images/dimension-1000.jpg" width="1400" height="788" alt="" style="object-position: 38% 40%">
         </article>
         <article class="welt" id="dimension-1969">
-          <div class="flaeche hell">
+          <img src="images/dimension-1969.jpg" width="1400" height="788" alt="">
+          <div class="flaeche rot">
             <h2><span>Dimension 1969</span> Mondlandung</h2>
             <p>Die Mondlandung war nur ein Filmset. Heute regiert das Studio die Welt.</p>
-            <button class="btn btn-rahmen" type="button" data-bs-toggle="modal" data-bs-target="#sendung" data-platz="5">Einschalten<span class="visually-hidden">: Dimension 1969</span></button>
+            <button class="btn btn-rahmen" type="button" data-bs-toggle="modal" data-bs-target="#sendung" data-platz="5">Mehr erfahren<span class="visually-hidden"> über Dimension 1969</span></button>
           </div>
-          <img src="images/dimension-1969.jpg" width="1400" height="788" alt="" style="object-position: 32% 45%">
         </article>
+      </section>
+
+      <!-- Hinweis auf alle anderen -->
+      <section class="spruch">
+        <div class="container">
+          <p>Und das waren erst sechs. Es fehlen noch unendlich viele.</p>
+        </div>
       </section>
 
       <!-- Pop-up: Bootstrap-Modal mit einem Karussell darin -->
@@ -151,7 +144,7 @@
         <div class="modal-dialog modal-lg">
           <div class="modal-content fernseher">
             <div class="modal-header">
-              <h2 class="modal-title" id="sendung-titel">Du siehst jetzt fern</h2>
+              <h2 class="modal-title" id="sendung-titel">Beispiel aus dem Programm</h2>
               <button class="btn btn-light" type="button" data-bs-dismiss="modal">Schließen</button>
             </div>
             <div id="programm" class="carousel slide carousel-fade" data-bs-interval="false" data-bs-keyboard="false">
